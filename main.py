@@ -17,6 +17,9 @@ SCENES: 1 Rainy street — Milo shelters under an awning; wide shot; rain foley 
 WORKFLOW: 1 Lock character sheet (3 ref images, seed 7). 2 Generate each scene from the template. 3 Upscale Topaz 4K, denoise. 4 Edit in DaVinci Resolve: LUT 'Amber Rain', mix -14 LUFS. 5 QC every frame vs the sheet; reject drift over 5%."""
 
 def main() -> None:
+    # Gate: the scorer accepts UTF-8 text of 1 to 1000 characters only.
+    assert 1 <= len(TEXT) <= 1000, f"entry text is {len(TEXT)} chars, gate is 1-1000"
+    assert TEXT.strip(), "entry text must not be only whitespace"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
         os.makedirs(out_dir, exist_ok=True)
